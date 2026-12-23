@@ -1,8 +1,8 @@
-from study.charactor.charic import * #별은 DemonAvenger, lete, ini_read 등 다
+from charactor.charic import * #별은 DemonAvenger, lete, ini_read 등 다
 #charic.py에서 전부를 가져옴.
 #import 부분에서 클래스나 함수를 가져올 수 있음
-from study.charactor.log import log_record #로그 기록용 #012
-from study.charactor.log import log_record_error #에러 로그 기록용
+from charactor.log import log_record #로그 기록용 #012
+from charactor.log import log_record_error #에러 로그 기록용
 
 #000
 
