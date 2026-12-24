@@ -1,8 +1,12 @@
-from charactor.charic import * #별은 DemonAvenger, lete, ini_read 등 다
+from character.charic import * #별은 DemonAvenger, lete, ini_read 등 다
 #charic.py에서 전부를 가져옴.
 #import 부분에서 클래스나 함수를 가져올 수 있음
-from charactor.log import log_record #로그 기록용 #012
-from charactor.log import log_record_error #에러 로그 기록용
+from character.log import log_record #로그 기록용 #012
+from character.log import log_record_error #에러 로그 기록용
+from character.log import save_login_data #로그 데이터 저장용
+
+
+
 
 #000
 
@@ -17,6 +21,7 @@ def login(): #004
         log_record(password) #로그 기록
         if dp.get(user_id) == password: #if user_id not in dp:
             print("로그인 성공")
+            save_login_data({'user_id': user_id, 'password': password})
             return
         else:
             print("아이디 또는 비밀번호가 틀렸습니다.")
@@ -27,7 +32,7 @@ def login(): #004
 
 
 def choice():
-    i = input("캐릭터를 선택하세요 (데몬어벤저, 레테, 렌): ")
+    i = input("캐릭터를 선택하세요 (데몬어벤저, 레테, 렌, 아크): ")
     log_record(i) #로그 기록
     if i == '데몬어벤저':
         return DemonAvenger()
@@ -35,6 +40,8 @@ def choice():
         return lete()
     elif i == '렌':
         return Len()
+    elif i == '아크':
+        return Arc()
     else: #006
         print("잘못된 입력입니다. 다시 선택해주세요.")
         return choice() # 리턴 초이스 없애고 while True:로 묶어도 됨. 
@@ -63,7 +70,8 @@ def main(charic): #002
         charic._2nd_skill()
     elif i == 'e': #009
         charic._3rd_skill()
-    
+    elif i == 'r': #009
+        charic._4th_skill()
 
     elif i == '0': #003
         return 0
