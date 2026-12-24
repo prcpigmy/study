@@ -45,6 +45,9 @@ class DemonAvenger():
     def _3rd_skill(self): #009
         for i in range(4):
             print(f"데미지 {self.damagelist[2]}")
+    def _4th_skill(self): #009
+        for i in range(5):
+            print(f"데미지 {self.damagelist[3]}")
 
 
 class lete():
@@ -63,6 +66,9 @@ class lete():
     def _3rd_skill(self): #009
         for i in range(4):
             print(f"데미지 {self.damagelist[2]}")
+    def _4th_skill(self): #009
+        for i in range(5):
+            print(f"데미지 {self.damagelist[3]}")
 
 class Len(): #010
 
@@ -80,6 +86,9 @@ class Len(): #010
     def _3rd_skill(self): #009
         for i in range(5):
             print(f"데미지 {self.damagelist[2]}")
+    def _4th_skill(self): #009
+        for i in range(8):
+            print(f"데미지 {self.damagelist[3]}")
 
 
 class Arc(): #010

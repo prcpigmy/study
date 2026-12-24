@@ -3,28 +3,75 @@ from character.charic import * #별은 DemonAvenger, lete, ini_read 등 다
 #import 부분에서 클래스나 함수를 가져올 수 있음
 from character.log import log_record #로그 기록용 #012
 from character.log import log_record_error #에러 로그 기록용
-from character.log import save_login_data #로그 데이터 저장용
+
+import json
+from pathlib import Path
 
 
-
-
+DATA_FILE = Path(__file__).with_name("logindata.json")
 #000
 
-dp = {'fromis9': '1234'}
-#키는 아이디, 값은 비번
+
+
+def load_users():
+    """logindata.json을 읽어 사용자 목록(list)으로 반환"""
+    if not DATA_FILE.exists():
+        return []
+    try:
+        data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        raise SystemExit("logindata.json 형식이 잘못되었습니다. 파일을 확인해 주세요.")
+    # 사용자 1명짜리 {...} 형식도 목록으로 바꿔서 처리
+    return [data] if isinstance(data, dict) else data
+
+
+def save_users(users):
+    with DATA_FILE.open("w", encoding="utf-8") as f:
+        json.dump(users, f, ensure_ascii=False, indent=4)
+
+
+def check_login(users, user_id, password):
+    return any(u["user_id"] == user_id and u["password"] == password for u in users)
+
+
+def sign_up(users):
+    print("\n[회원가입]")
+    while True:
+        user_id = input("새 아이디: ").strip()
+        if not user_id:
+            print("아이디를 입력해 주세요.")
+        elif any(u["user_id"] == user_id for u in users):
+            print("이미 있는 아이디입니다.")
+        else:
+            break
+
+    while True:
+        password = input("새 비밀번호: ").strip()
+        if password:
+            break
+        print("비밀번호를 입력해 주세요.")
+
+    users.append({"user_id": user_id, "password": password})
+    save_users(users)
+    print("회원가입이 완료되었습니다.")
+
+
+
+
 
 def login(): #004
+    users = load_users()
     while True: 
         user_id = input("아이디를 입력하세요: ")
         log_record(user_id) #로그 기록
         password = input("비밀번호를 입력하세요: ")
         log_record(password) #로그 기록
-        if dp.get(user_id) == password: #if user_id not in dp:
-            print("로그인 성공")
-            save_login_data({'user_id': user_id, 'password': password})
-            return
-        else:
-            print("아이디 또는 비밀번호가 틀렸습니다.")
+        if check_login(users, user_id, password):
+            print(f"로그인 성공! {user_id}님 환영합니다.")
+            break
+        print("아이디 또는 비밀번호가 일치하지 않습니다.")
+        if input("회원가입 하시겠습니까? (y/n): ").strip().lower() == "y":
+            sign_up(users)
 
 
 
@@ -81,7 +128,7 @@ def main(charic): #002
 
 
 if __name__ == "__main__": #002 실행 구문
-    
+    users = load_users()
     
     login() #004
     charic = choice()
